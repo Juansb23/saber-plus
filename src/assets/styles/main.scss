@@ -1,0 +1,172 @@
+@import "bootstrap/dist/css/bootstrap.min.css";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+$primary-color: #2563eb;
+$purple-color: #7c3aed;
+
+[v-cloak] { display: none !important; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f8fafc;
+  /* Fondo temático con símbolos de las 5 materias (Matemáticas, Lectura, Ciencias, Sociales, Inglés) */
+  background-image: 
+    radial-gradient(#e2e8f0 1.5px, transparent 1.5px),
+    radial-gradient(#e2e8f0 1.5px, #f8fafc 1.5px);
+  background-size: 60px 60px;
+  background-position: 0 0, 30px 30px;
+  color: #334155;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Marca de agua decorativa con símbolos de materias en los costados */
+body::before, body::after {
+  position: fixed;
+  top: 15%;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.25);
+  pointer-events: none;
+  white-space: pre-line;
+  line-height: 2.8;
+  z-index: 0;
+  user-select: none;
+}
+
+body::before {
+  left: 20px;
+  content: "∑  ∫dx  π  √x  x²\A Read  Book  Idea  📖\A Atom  DNA  🔬  ⚡\A History  🌍  🏛️\A Hello  Learn  Speak💬";
+  text-align: left;
+}
+
+body::after {
+  right: 20px;
+  content: "123  %+  ÷  ≠  a²+b²\A Escribir  Texto  ✍️\A 🧪  🌱  🦁  🌌\A Map  Society  ⚖️\A Grammar  Word  Vocabulary";
+  text-align: right;
+}
+
+/* Asegurar que el contenido principal flote sobre el fondo */
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+/* Ancho contenedor maximizado para PC */
+.max-w-desktop {
+  width: 100%;
+  max-width: 1140px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.fs-7 { font-size: 0.875rem !important; }
+.fs-8 { font-size: 0.75rem !important; }
+.fw-black { font-weight: 900 !important; }
+.fw-extrabold { font-weight: 800 !important; }
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, $primary-color 0%, $purple-color 100%) !important;
+}
+
+.bg-white-10 {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.border-light-20 {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Tarjeta Hero ODS 4 */
+.card-hero-pro {
+  background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 25px -5px rgba(13, 148, 136, 0.25);
+}
+
+/* Tarjeta Login Pro */
+.card-login-pro {
+  background: #ffffff;
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+}
+
+/* Selector de Grados */
+.card-grade-pro {
+  background: #ffffff;
+  border: 2px solid #e2e8f0;
+  border-radius: 1rem;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+
+  &:hover {
+    border-color: #93c5fd !important;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 20px -5px rgba(37, 99, 235, 0.15) !important;
+  }
+
+  &.active {
+    border-color: $primary-color !important;
+    background-color: #eff6ff;
+    box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.2) !important;
+  }
+}
+
+/* Botones de Respuestas */
+.btn-option {
+  background-color: #ffffff;
+  border: 1.5px solid #cbd5e1 !important;
+  border-radius: 0.75rem;
+  transition: all 0.2s ease;
+  word-break: break-word;
+
+  &:hover:not(:disabled) {
+    background-color: #eff6ff;
+    border-color: #3b82f6 !important;
+  }
+}
+
+.badge-letter {
+  min-width: 32px;
+  height: 32px;
+  background-color: #f1f5f9;
+  color: #475569;
+  font-size: 0.85rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-option-correct {
+  background-color: #d1fae5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+  .badge-letter { background-color: #10b981 !important; color: #ffffff !important; }
+}
+
+.btn-option-incorrect {
+  background-color: #ffe4e6 !important;
+  border-color: #f43f5e !important;
+  color: #9f1239 !important;
+  .badge-letter { background-color: #f43f5e !important; color: #ffffff !important; }
+}
+
+.icon-trophy-wrapper {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-purple { color: #7c3aed !important; }
+.bg-purple-subtle { background-color: #f3e8ff !important; }
+.border-purple-subtle { border-color: #e9d5ff !important; }
